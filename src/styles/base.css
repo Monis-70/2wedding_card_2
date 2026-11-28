@@ -1,0 +1,251 @@
+/* Design tokens, taken from the photo the pages are set in: a champagne wall, gold mouldings, cream blossoms with
+   dusky mauve, warm light. Cocoa ink for reading, gold and mauve for the lettering that sings. */
+:root {
+  --cream: #fdf9f2;
+  --champagne-100: #f8f1e6;
+  --champagne-200: #efe4d3;
+  --champagne-300: #e2d2ba;
+  --champagne-400: #d3bea0;
+  --champagne-500: #bfa483;
+  --cocoa-900: #33241c;
+  --cocoa-800: #46332a;
+  --cocoa-700: #5c463a;
+  --cocoa-600: #77604f;
+  --mauve-800: #5a3242;
+  --mauve-700: #6e4152;
+  --mauve-600: #875667;
+  --mauve-500: #a2717f;
+  --mauve-400: #bf94a0;
+  --mauve-300: #dcbdc5;
+  --mauve-200: #f0dfe3;
+  --gold-900: #5e4313;
+  --gold-800: #74541e;
+  --gold-700: #8f6a2b;
+  --gold-600: #a8823c;
+  --gold-500: #c29d57;
+  --gold-400: #d9b974;
+  --gold-300: #ead39b;
+  --gold-200: #f8ecc9;
+  --ink: var(--cocoa-800);
+  --ink-soft: var(--cocoa-700);
+  --line: rgba(168, 130, 60, 0.55);
+  /* foils for lettering on the light wall: deep enough to read, with a band of light running through them */
+  --foil-gold: linear-gradient(100deg, #8a6326 0%, #b68c43 18%, #e2c47f 32%, #a67d36 48%, #7d5a23 64%, #c39a50 82%, #8f6829 100%);
+  --foil-mauve: linear-gradient(100deg, #6a3d4e 0%, #93606f 22%, #c093a0 36%, #8a5869 54%, #5f3546 72%, #a27080 88%, #6e4253 100%);
+  --serif: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
+  --caps: 'Marcellus', 'EB Garamond', Georgia, serif;
+  --script: 'Mea Culpa', 'Snell Roundhand', 'Apple Chancery', cursive;
+  --arabic: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+
+  --vh: 100vh;
+  --col: min(100vw, calc(var(--vh) * 9 / 16));
+  --card-gap: 0px;
+  --card-h: var(--vh);
+  --card-w: 100vw;
+  --card-r: 0px;
+  --u: calc(var(--card-w) / 100);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+@supports (height: 100svh) {
+  :root {
+    --vh: 100svh;
+  }
+}
+
+/* Wider than a phone: the invitation becomes a floating 9:16 card. */
+@media (min-aspect-ratio: 5/8) {
+  :root {
+    --card-gap: clamp(10px, 3vh, 34px);
+    --card-h: calc(var(--vh) - 2 * var(--card-gap));
+    --card-w: calc(var(--card-h) * 9 / 16);
+    --card-r: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html {
+  background: var(--champagne-300);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  font-family: var(--serif);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 3px;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Four-point glint: warm gold, or pearl white */
+.spark {
+  position: absolute;
+  width: var(--sz, 10px);
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  background: radial-gradient(circle, #fffbea 0 15%, #f2d389 30%, rgba(226, 184, 100, 0) 66%);
+  pointer-events: none;
+}
+
+.spark--pearl {
+  background: radial-gradient(circle, #ffffff 0 16%, #f8e8ec 32%, rgba(236, 206, 214, 0) 66%);
+}
+
+.spark.twinkle {
+  opacity: 0;
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(45deg);
+  }
+  75% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(90deg);
+  }
+}
+
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 50;
+  pointer-events: none;
+}
+
+#tapfx {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--champagne-200);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#rotate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: none;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(120% 90% at 50% 40%, var(--champagne-100), var(--champagne-400));
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+  text-align: center;
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  #rotate {
+    display: grid;
+  }
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  font: 500 20px/1.6 Georgia, serif;
+  text-align: center;
+  color: var(--ink);
+  background: var(--champagne-200);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

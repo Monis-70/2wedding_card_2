@@ -1,0 +1,372 @@
+/* ---------- Scene 1: the rose silk envelope with the gold clasp ---------- */
+.scene--env {
+  overflow: visible;
+}
+
+.env {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+}
+
+/* the doors start outside the card and slide in from both sides; only the card shows them meanwhile */
+.env.is-apart,
+.env.is-sliding {
+  overflow: hidden;
+  border-radius: var(--card-r);
+}
+
+.env.is-apart .door--l {
+  transform: translateX(-101%);
+}
+
+.env.is-apart .door--r {
+  transform: translateX(101%);
+}
+
+.env.is-apart :is(.env-liner, .env-clasp, .env-knot, .env-magic, .env-twinkles),
+.env.is-sliding :is(.env-liner, .env-clasp, .env-knot, .env-magic, .env-twinkles) {
+  opacity: 0;
+}
+
+/* inside the envelope: the champagne lining that shows when the doors part */
+.env-liner {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-r);
+  background:
+    radial-gradient(55% 40% at 50% 56%, rgba(255, 252, 242, 0.9), rgba(255, 252, 242, 0) 70%),
+    radial-gradient(120% 90% at 50% 50%, #f4ebdd, #d6c2a5);
+  box-shadow: 0 40px 90px -40px rgba(60, 40, 25, 0.45);
+}
+
+.env-glow {
+  position: absolute;
+  left: 50%;
+  top: 56.5%;
+  width: 140%;
+  aspect-ratio: 1;
+  margin: -70% 0 0 -70%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 253, 246, 0.98), rgba(255, 238, 200, 0.65) 38%, rgba(250, 226, 180, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.env-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: calc(var(--card-w) * 2.6);
+  perspective-origin: 50% 50%;
+}
+
+.door {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.door--l {
+  transform-origin: 0 50%;
+  border-radius: var(--card-r) 0 0 var(--card-r);
+}
+
+.door--r {
+  transform-origin: 100% 50%;
+  border-radius: 0 var(--card-r) var(--card-r) 0;
+}
+
+.door-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.door-ribbon {
+  position: absolute;
+  overflow: visible;
+}
+
+.door-shade {
+  position: absolute;
+  inset: 0;
+  background: #3a2a20;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the names, one on each door, written in gold */
+.door-word {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  filter: drop-shadow(0 1px 0 rgba(255, 253, 246, 0.95)) drop-shadow(0 2px 3px rgba(90, 62, 30, 0.3));
+  transition: opacity 1.2s ease;
+}
+
+.door-word span {
+  display: inline-block;
+  padding: 0.14em 0.3em;
+  background-image: var(--foil-gold);
+  background-size: 220% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* the names are written in, then one sweep of light runs over them */
+.env.has-title .door-word {
+  opacity: 1;
+}
+
+.env.has-title .door-word span {
+  animation:
+    word-write 1.6s cubic-bezier(0.45, 0.05, 0.25, 1) both,
+    word-sheen 2.6s ease-in-out 1.2s both;
+}
+
+.env.has-title .door-word--r span {
+  animation-delay: 0.35s, 1.55s;
+}
+
+@keyframes word-write {
+  from {
+    clip-path: inset(-30% 104% -30% -14%);
+  }
+  to {
+    clip-path: inset(-30% -14% -30% -14%);
+  }
+}
+
+@keyframes word-sheen {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.door-rule {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.6s;
+}
+
+.env.has-title .door-rule {
+  opacity: 1;
+}
+
+/* while it waits: a sheen runs along the satin */
+.env.is-waiting .rb-glint {
+  animation: rb-glint 5.6s cubic-bezier(0.45, 0, 0.3, 1) 1s infinite;
+}
+
+.env.is-waiting .door--r .rb-glint {
+  animation-delay: 1.9s;
+}
+
+@keyframes rb-glint {
+  0% {
+    transform: translateX(0);
+  }
+  42%,
+  100% {
+    transform: translateX(var(--travel));
+  }
+}
+
+/* the brooch: the logo pinned on the knot, above both doors */
+.env-clasp {
+  position: absolute;
+  z-index: 4;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 6px 8px rgba(70, 45, 25, 0.38));
+}
+
+.env-clasp .logo {
+  width: 100%;
+  height: 100%;
+}
+
+/* light seeping through the seam as the doors part */
+.env-seam {
+  position: absolute;
+  left: 50%;
+  top: 2%;
+  bottom: 2%;
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(transparent, #fff3d6 14%, #ffffff 50%, #fff3d6 86%, transparent);
+  box-shadow: 0 0 14px 4px rgba(240, 204, 130, 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the magic around the bow: a soft glow breathing behind the brooch, and a flash of light that runs along the ribbon
+   on the tap (above the doors and the bow, below the brooch) */
+.env-magic {
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.env-aura,
+.env-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.env-aura {
+  width: calc(var(--R) * 6);
+  aspect-ratio: 2.4;
+  background: radial-gradient(closest-side, rgba(255, 250, 236, 0.6), rgba(246, 220, 160, 0.28) 46%, rgba(246, 220, 160, 0) 76%);
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.env.is-waiting .env-aura {
+  opacity: 0.85;
+  animation: aura 3.2s ease-in-out infinite;
+}
+
+@keyframes aura {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.env-wave {
+  width: calc(var(--R) * 5);
+  aspect-ratio: 3.6;
+  background: radial-gradient(closest-side, rgba(255, 253, 244, 0.95), rgba(255, 236, 190, 0.5) 42%, rgba(255, 236, 190, 0) 76%);
+  opacity: 0;
+}
+
+/* the knot in the middle of the bow, under the brooch */
+.env-knot {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* each door's half of the bow (a loop and a tail); while the envelope waits the bow breathes a little */
+.door-bow {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.env.is-waiting .door-bow {
+  animation: bow-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes bow-breathe {
+  50% {
+    transform: scale(1.025);
+  }
+}
+.env-twinkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* "Tap to open" */
+.env-hint {
+  position: absolute;
+  left: 50%;
+  z-index: 6;
+  margin: 0;
+  padding: 0.55em 1.4em 0.5em;
+  border-radius: 999px;
+  background: rgba(255, 251, 244, 0.86);
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 134, 64, 0.7),
+    0 6px 18px -8px rgba(70, 45, 25, 0.45);
+  font-family: var(--caps);
+  font-size: max(11px, calc(var(--card-w) * 0.033));
+  letter-spacing: 0.28em;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--mauve-700);
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+
+.env-hint span {
+  display: inline-block;
+  padding-left: 0.28em;
+}
+
+.env-hint.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  animation: hint-glow 2.6s ease-in-out 0.7s infinite;
+}
+
+@keyframes hint-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.env-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.env-tap:focus-visible {
+  outline: none;
+}
+
+.scene--env:has(.env-tap:focus-visible) .env-hint {
+  outline: 2px solid var(--gold-600);
+  outline-offset: 4px;
+}

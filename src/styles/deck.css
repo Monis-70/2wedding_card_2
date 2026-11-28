@@ -1,0 +1,282 @@
+/* ---------- Backdrop around the card (wide screens) ---------- */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ---------- Deck: pages stacked, the next one glides up over the current one ---------- */
+#deck {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  touch-action: none;
+}
+
+/* no "grabbing" cursor while dragging: cursor is inherited, so switching it would restyle every page at the start
+   and end of each swipe */
+
+.page {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  visibility: hidden;
+  /* every page keeps its own layer, so starting a move never repaints a page */
+  will-change: transform;
+}
+
+.page.is-current {
+  visibility: visible;
+}
+
+/* While a page moves, its paint-bound shimmers hold still (the move stays a pure compositor slide). */
+.page.is-moving :is(.foil-mauve, .foil-gold, .shimmer, .arch-sheen path) {
+  animation-play-state: paused;
+}
+
+/* the page on top casts a soft shadow onto the one it covers */
+.page::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: calc(var(--card-h) * 0.05);
+  background: linear-gradient(to top, rgba(60, 42, 28, 0.28), rgba(60, 42, 28, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.page.is-upper::before {
+  opacity: 1;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: var(--card-r);
+  background: rgb(52 36 26 / 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Sheet: the card ---------- */
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--card-r);
+  container-type: size;
+  color: var(--ink);
+  background: var(--champagne-300);
+  box-shadow:
+    0 40px 90px -36px rgba(60, 40, 25, 0.55),
+    0 0 0 1px rgba(168, 130, 60, 0.25);
+}
+
+/* the pages are only laid out once the intro has loaded the fonts (they are hidden under the loader until then) */
+.page.is-deferred .sheet {
+  content-visibility: hidden;
+}
+
+/* content waits for its page to be revealed */
+.page:not(.is-revealed) [data-r],
+.page:not(.is-revealed) [data-w] {
+  opacity: 0;
+}
+
+.page:not(.is-current) .spark.twinkle {
+  animation: none;
+}
+
+/* ---------- Navigation ---------- */
+.deck-nav {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(var(--card-gap) + max(var(--u) * 4.4, var(--safe-b) + 10px));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3.4);
+  padding: calc(var(--u) * 1.2);
+  border-radius: 999px;
+  background: rgba(255, 251, 244, 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 134, 64, 0.45),
+    0 10px 24px -12px rgba(70, 45, 25, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s;
+}
+
+.deck-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.nav-btn {
+  width: max(38px, calc(var(--u) * 9.6));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--mauve-700);
+  background: radial-gradient(circle at 50% 30%, #ffffff, var(--champagne-100) 60%, var(--champagne-200));
+  border: 1px solid rgba(176, 134, 64, 0.7);
+  box-shadow: 0 6px 16px -8px rgba(70, 45, 25, 0.45);
+  transition:
+    transform 0.25s ease,
+    opacity 0.4s ease;
+}
+
+.nav-btn svg {
+  width: 46%;
+  height: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* "next" points down: the next page is waiting below */
+.nav-next svg {
+  transform: rotate(180deg);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-btn:not(:disabled):active {
+  transform: scale(0.93);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.9);
+}
+
+.dot {
+  position: relative;
+  width: max(7px, calc(var(--u) * 1.9));
+  height: max(7px, calc(var(--u) * 1.9));
+  border-radius: 99px;
+  border: 1px solid var(--gold-600);
+  background: rgba(255, 251, 244, 0.7);
+  transition:
+    width 0.6s cubic-bezier(0.22, 0.8, 0.24, 1),
+    background-color 0.6s ease;
+}
+
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.dot[aria-current='true'] {
+  width: max(22px, calc(var(--u) * 5.6));
+  background: linear-gradient(90deg, var(--mauve-500), var(--gold-500));
+  border-color: var(--gold-600);
+}
+
+/* ---------- Music ---------- */
+#music {
+  position: fixed;
+  z-index: 30;
+  top: calc(var(--card-gap) + max(var(--u) * 6, var(--safe-t) + 12px));
+  right: calc((100vw - var(--card-w)) / 2 + var(--u) * 6);
+  width: max(40px, calc(var(--u) * 10.5));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 30%, #ffffff, var(--champagne-100) 60%, var(--champagne-200));
+  border: 1px solid rgba(176, 134, 64, 0.75);
+  box-shadow: 0 6px 18px -8px rgba(70, 45, 25, 0.45);
+  opacity: 0;
+  transition:
+    opacity 0.8s ease,
+    transform 0.2s ease;
+}
+
+#music[hidden] {
+  display: none;
+}
+
+#music.is-visible {
+  opacity: 1;
+}
+
+#music:active {
+  transform: scale(0.94);
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--gold-600);
+  transform: scaleY(0.25);
+  transform-origin: 50% 100%;
+}
+
+.eq i:nth-child(even) {
+  background: var(--mauve-500);
+}
+
+#music.is-playing .eq i {
+  animation: eq 1s ease-in-out infinite;
+}
+
+#music.is-playing .eq i:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.3s;
+}
+
+#music.is-playing .eq i:nth-child(3) {
+  animation-duration: 1.15s;
+  animation-delay: -0.6s;
+}
+
+#music.is-playing .eq i:nth-child(4) {
+  animation-duration: 0.9s;
+  animation-delay: -0.15s;
+}
+
+#music:not(.is-playing)::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 1px;
+  background: var(--mauve-600);
+  transform: rotate(-45deg);
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
