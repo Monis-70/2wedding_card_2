@@ -43,11 +43,14 @@
   --foil-gold-deep: linear-gradient(100deg, #5c3f0e 0%, #87611f 20%, #c09447 34%, #7e5a1b 50%, #5a3d0d 66%, #9c7430 84%, #634512 100%);
   --foil-gold-dark: linear-gradient(100deg, #4f360b 0%, #765417 22%, #a37a32 36%, #6c4d15 52%, #4c340a 68%, #86632a 86%, #56390d 100%);
   --foil-maroon: linear-gradient(100deg, #4f0e1d 0%, #74192f 20%, #a8445a 34%, #6e1a2e 50%, #4a0d1b 66%, #8a2a40 84%, #5c1225 100%);
+  /* a deep plum mauve for script that must read clearly beside the maroon (the last page's welcome) */
+  --foil-mauve-deep: linear-gradient(100deg, #4f2737 0%, #73404f 22%, #a26f7f 36%, #6d3d4f 54%, #46202f 72%, #835062 88%, #552c3c 100%);
   --serif: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
   --caps: 'Marcellus', 'EB Garamond', Georgia, serif;
   --script: 'Mea Culpa', 'Snell Roundhand', 'Apple Chancery', cursive;
-  /* a bolder script, kept for the couple's names */
-  --names: 'Great Vibes', 'Mea Culpa', 'Snell Roundhand', cursive;
+  /* a bolder script, kept for the couple's names (and the last page's lines); its capital A comes from the font's
+     plain script alternate ("Great Vibes A", fonts.css) */
+  --names: 'Great Vibes A', 'Great Vibes', 'Mea Culpa', 'Snell Roundhand', cursive;
   --arabic: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
 
   --vh: 100vh;

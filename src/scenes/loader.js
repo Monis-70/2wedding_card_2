@@ -14,6 +14,7 @@ export async function loadAssets({ music, quick, reduced }) {
   const fonts = document.fonts
     ? Promise.all([
         document.fonts.load('400 40px "Great Vibes"'),
+        document.fonts.load('400 40px "Great Vibes A"', 'A'),
         document.fonts.load('400 40px "Mea Culpa"'),
         document.fonts.load('400 20px "Marcellus"'),
         document.fonts.load('400 20px "EB Garamond"'),

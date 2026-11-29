@@ -33,7 +33,7 @@
 }
 
 /* While a page moves, its paint-bound shimmers hold still (the move stays a pure compositor slide). */
-.page.is-moving :is(.foil-mauve, .foil-gold, .foil-gold-dark, .foil-maroon, .shimmer, .arch-sheen path) {
+.page.is-moving :is(.foil-mauve, .foil-mauve-deep, .foil-gold, .foil-gold-dark, .foil-maroon, .shimmer, .arch-sheen path) {
   animation-play-state: paused;
 }
 

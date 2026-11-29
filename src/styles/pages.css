@@ -199,6 +199,7 @@
 .foil-gold,
 .foil-gold-dark,
 .foil-mauve,
+.foil-mauve-deep,
 .foil-maroon {
   display: inline-block;
   padding: 0.12em 0.34em;
@@ -224,6 +225,10 @@
   background-image: var(--foil-mauve);
 }
 
+.foil-mauve-deep {
+  background-image: var(--foil-mauve-deep);
+}
+
 .foil-maroon {
   background-image: var(--foil-maroon);
 }
@@ -236,7 +241,7 @@
   filter: drop-shadow(0 1px 0 rgba(255, 252, 245, 0.75)) drop-shadow(0 0.5cqw 0.7cqw rgba(90, 62, 30, 0.22));
 }
 
-.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-gold-dark, .foil-mauve, .foil-maroon) {
+.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-gold-dark, .foil-mauve, .foil-mauve-deep, .foil-maroon) {
   animation: foil-drift 7s ease-in-out 2 alternate;
 }
 
@@ -1139,6 +1144,12 @@ body.has-turned .swipe-hint {
   font-style: italic;
   line-height: 1.4;
   color: var(--ink-soft);
+}
+
+/* the welcome in the same bold script as the family's name below it, in deep mauve */
+.closing-kicker {
+  font-family: var(--names);
+  line-height: 1.16;
 }
 
 /* the family's name in the couple's bold script and maroon */

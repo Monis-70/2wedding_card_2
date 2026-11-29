@@ -111,7 +111,7 @@ function closingPage() {
     <div class="bokeh" aria-hidden="true"></div>
     <div class="content">
       <div class="closing-logo" data-r>${logoSvg({ id: 'cl', animated: true, tone: 'maroon' })}</div>
-      <p class="script-title script-title--md" data-w><span class="foil-mauve">${esc(CL.kicker)}</span></p>
+      <p class="script-title script-title--md closing-kicker" data-w><span class="foil-mauve-deep">${esc(CL.kicker)}</span></p>
       <p class="closing-text" data-r>${esc(CL.text)}</p>
       ${starOrn()}
       <p class="closing-family" data-w><span class="foil-maroon">${esc(CL.family)}</span></p>
