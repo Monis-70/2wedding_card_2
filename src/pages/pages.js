@@ -35,7 +35,7 @@ function namesPage() {
       <h1 class="name" data-w><span class="foil-maroon shimmer">${bride}</span></h1>
       <p class="joiner" data-r><span>${esc(INV.joiner)}</span></p>
       <p class="name" data-w><span class="foil-maroon shimmer">${groom}</span></p>
-      <p class="groom-parents" data-r>(${INV.groomParentsLead ? `${esc(INV.groomParentsLead)} ` : ''}<span class="parents">${esc(INV.groomParents)}</span>)</p>
+      <p class="groom-parents" data-r>${esc(INV.groomParents)}</p>
     </div>
     <p class="swipe-hint" data-r aria-hidden="true">
       <span class="swipe-chev">${icon.chevron}${icon.chevron}</span>

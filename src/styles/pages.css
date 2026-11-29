@@ -350,20 +350,14 @@
   color: var(--ink-soft);
 }
 
-/* "(S/o of ...)" all in the parents' deep maroon: the lead in a medium italic, the names bold */
+/* the groom's parents, "(S/o of Mrs. & Mr. ...)", bold in the same deep maroon throughout */
 .groom-parents {
   max-width: 74cqw;
   font-size: calc(var(--kb) * 4.4cqw);
-  font-style: italic;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.3;
   color: var(--maroon-800);
   text-shadow: 0 1px 0 rgba(255, 251, 244, 0.6);
-}
-
-.groom-parents .parents {
-  font-style: normal;
-  font-weight: 700;
 }
 
 /* the couple's names in a bold script and a deep maroon foil, so they stand out from the champagne wall */

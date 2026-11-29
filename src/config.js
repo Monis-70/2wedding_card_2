@@ -13,9 +13,7 @@ export const config = {
     hosts: 'Mrs. & Mr. Faiyaz Nizamuddin Ansari',
     hostsLine: 'solicit your esteemed presence and graciously invite you, to bless and celebrate the auspicious occasion of the Wedding Ceremony of our beloved Daughter',
     joiner: 'with',
-    // the groom's parents, shown as "(S/o of Mrs. & Mr. ...)" with their names highlighted like the bride's parents'
-    groomParentsLead: 'S/o of',
-    groomParents: 'Mrs. & Mr. Shaukat Ali Shaikh',
+    groomParents: '(S/o of Mrs. & Mr. Shaukat Ali Shaikh)',
   },
 
   nikah: {
