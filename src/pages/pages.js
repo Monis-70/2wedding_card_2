@@ -73,6 +73,9 @@ function datePage(event) {
   </div>`;
 }
 
+// an address line never breaks between initials ("B. N.") or between the town and its PIN code
+const keepTogether = (s) => esc(s).replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1.&nbsp;').replace(/ - /g, '&nbsp;-&nbsp;');
+
 function eventPage(event, kind, blessed = false) {
   const p = dateParts(event.start);
   const url = mapsUrl(event);
@@ -80,7 +83,7 @@ function eventPage(event, kind, blessed = false) {
   // the main event of the invitation carries "In Sha Allah" above its title, written like the Nikah's
   const eyebrow = event.eyebrow || (blessed ? T.blessing : '');
   return `
-  <div class="sheet sheet--event sheet--${kind}">
+  <div class="sheet sheet--event sheet--${kind}" data-kmax="1.1">
     ${frame()}
     ${reception ? '<div class="bokeh" aria-hidden="true"></div>' : ''}
     <div class="content content--event">
@@ -92,7 +95,7 @@ function eventPage(event, kind, blessed = false) {
       <ul class="details">
         <li data-r>${icon.calendar}<span class="det det--date"><em>${esc(event.dayText)}</em><strong>${dateLineHtml(p)}</strong>${event.hijri ? `<em>${ordinals(event.hijri)}</em>` : ''}</span></li>
         <li data-r>${icon.clock}<span class="det"><em>${esc(event.timeText)}</em></span></li>
-        <li data-r>${icon.pin}<span class="det"><strong>${esc(event.venuePrefix)} ${esc(event.venue)}${event.venueNote ? ` <span class="det-note">${esc(event.venueNote)}</span>` : ''}</strong>${[].concat(event.address).map((a) => `<span>${esc(a)}</span>`).join('')}</span></li>
+        <li class="det-li--venue" data-r>${icon.pin}<strong class="det det-venue">${esc(event.venuePrefix)} <span class="nb">${esc(event.venue)}</span>${event.venueNote ? ` <span class="det-note">${esc(event.venueNote)}</span>` : ''}</strong><span class="det det-addr">${[].concat(event.address).map((a) => `<span>${keepTogether(a)}</span>`).join('')}</span></li>
       </ul>
       ${url ? `<a class="map-btn" data-r href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open the ${esc(event.title)} venue in Google Maps">${icon.pin}<span>Open in Maps</span></a>` : ''}
     </div>
@@ -263,7 +266,7 @@ export function fitText(root) {
     let lo = null;
     let dy = null;
     let a = K_MIN;
-    let b = K_MAX;
+    let b = parseFloat(sheet.dataset.kmax) || K_MAX;
     for (let i = 0; i < 5; i++) {
       const mid = (a + b) / 2;
       const d = shiftAt(mid);

@@ -147,18 +147,18 @@ svg {
   overflow: hidden;
 }
 
-/* Four-point glint: warm gold, or pearl white */
+/* Four-point glint: warm gold, or pearl white. The star is an image rather than a clip-path: every clipped layer
+   would cost the GPU an extra pass on every frame it twinkles. */
 .spark {
   position: absolute;
   width: var(--sz, 10px);
   aspect-ratio: 1;
-  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
-  background: radial-gradient(circle, #fffbea 0 15%, #f2d389 30%, rgba(226, 184, 100, 0) 66%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='50' cy='50' r='70.7'%3E%3Cstop offset='.15' stop-color='%23fffbea'/%3E%3Cstop offset='.3' stop-color='%23f2d389'/%3E%3Cstop offset='.66' stop-color='%23e2b864' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath d='M50 0 58 42 100 50 58 58 50 100 42 58 0 50 42 42z' fill='url(%23g)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
 .spark--pearl {
-  background: radial-gradient(circle, #ffffff 0 16%, #f8e8ec 32%, rgba(236, 206, 214, 0) 66%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='50' cy='50' r='70.7'%3E%3Cstop offset='.16' stop-color='%23ffffff'/%3E%3Cstop offset='.32' stop-color='%23f8e8ec'/%3E%3Cstop offset='.66' stop-color='%23eccdd6' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath d='M50 0 58 42 100 50 58 58 50 100 42 58 0 50 42 42z' fill='url(%23g)'/%3E%3C/svg%3E");
 }
 
 .spark.twinkle {

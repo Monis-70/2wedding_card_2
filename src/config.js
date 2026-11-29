@@ -54,8 +54,10 @@ export const config = {
     note: 'Gifts in Blessings only',
   },
 
-  // Put the song in /public/music/ and set e.g. src: '/music/song.mp3'. Empty = no music button.
-  music: { src: '/music/song.mp3', volume: 0.6, startAt: 0 },
+  // Put the song in /public/music/ and set e.g. src: '/music/song.mp3' (use a new file name when changing it, so
+  // returning guests don't hear a cached old one). Empty = no music button. The song loops, so it should end softly.
+  // Now: 'Kuch To Hai Tujhse Raabta' (instrumental), trimmed to a 28.6 s loop that fades out at a phrase end.
+  music: { src: '/music/raabta.mp3', volume: 0.6, startAt: 0 },
 
   text: {
     tapHint: 'Tap to open',

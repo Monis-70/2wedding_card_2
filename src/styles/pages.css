@@ -126,8 +126,11 @@
   stroke-width: 3.2;
 }
 
+/* Effects that repaint (the sheen, the foil and shimmer on the lettering, the clock hand, the flame) play a few times
+   each time their page arrives and then rest, so a page that is just being read leaves the phone idle; the light
+   that only moves or fades (sparks, beams, glow, petals) carries on. */
 .page.is-current.is-revealed .arch-sheen path {
-  animation: sheen 9s cubic-bezier(0.42, 0.08, 0.4, 1) 1.8s infinite;
+  animation: sheen 9s cubic-bezier(0.42, 0.08, 0.4, 1) 1.8s 2;
 }
 
 @keyframes sheen {
@@ -148,7 +151,7 @@
 
 /* jewel glints on the frame twinkle slower than the crystals */
 .spark.jewel {
-  background: radial-gradient(circle, #ffffff 0 14%, #fbe7b4 30%, rgba(236, 200, 120, 0) 66%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='50' cy='50' r='70.7'%3E%3Cstop offset='.14' stop-color='%23ffffff'/%3E%3Cstop offset='.3' stop-color='%23fbe7b4'/%3E%3Cstop offset='.66' stop-color='%23ecc878' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath d='M50 0 58 42 100 50 58 58 50 100 42 58 0 50 42 42z' fill='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* nothing on the pages needs to move while the envelope still covers them */
@@ -222,7 +225,7 @@
 }
 
 .page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-mauve) {
-  animation: foil-drift 7s ease-in-out infinite alternate;
+  animation: foil-drift 7s ease-in-out 2 alternate;
 }
 
 @keyframes foil-drift {
@@ -371,7 +374,7 @@
 .page.is-current.is-revealed .shimmer {
   background-image: linear-gradient(100deg, #8a6326 0%, #b68c43 14%, #a67d36 26%, #8a6326 38%, #d9b96f 44%, #f6e7bf 50%, #d9b96f 56%, #9a7230 62%, #b68c43 80%, #8a6326 100%);
   background-size: 260% 100%;
-  animation: shimmer-text 7s ease-in-out 2.4s infinite;
+  animation: shimmer-text 7s ease-in-out 2.4s 3;
 }
 
 @keyframes shimmer-text {
@@ -784,7 +787,7 @@ body.has-turned .swipe-hint {
 .page.is-current.is-revealed .line-icon .flame {
   animation:
     flame-in 0.8s ease 2s forwards,
-    flicker 2.6s ease-in-out 2.8s infinite;
+    flicker 2.6s ease-in-out 2.8s 5;
 }
 
 @keyframes flame-in {
@@ -825,11 +828,13 @@ body.has-turned .swipe-hint {
 }
 
 .details {
+  /* the card's own text never grows past its normal size, however roomy the page */
+  --kd: min(var(--kb), 1);
   display: flex;
   flex-direction: column;
-  gap: calc(var(--k) * 2.4cqw);
-  width: min(calc(var(--k) * 76cqw), 100%);
-  padding: calc(var(--k) * 3.4cqw) calc(var(--k) * 4cqw);
+  gap: calc(var(--kd) * 2.6cqw);
+  width: min(calc(var(--k) * 78cqw), 100%);
+  padding: calc(var(--kd) * 3.4cqw) calc(var(--kd) * 3.4cqw);
   border-radius: 3cqw;
   border: 1px solid rgba(176, 134, 64, 0.5);
   background: linear-gradient(160deg, rgba(255, 253, 248, 0.76), rgba(250, 243, 232, 0.6));
@@ -841,9 +846,9 @@ body.has-turned .swipe-hint {
 
 .details li {
   display: grid;
-  grid-template-columns: calc(var(--k) * 7cqw) 1px 1fr;
+  grid-template-columns: calc(var(--kd) * 6cqw) 1px 1fr;
   align-items: center;
-  column-gap: calc(var(--k) * 3cqw);
+  column-gap: calc(var(--kd) * 2.6cqw);
 }
 
 .details li::before {
@@ -858,8 +863,8 @@ body.has-turned .swipe-hint {
   grid-column: 1;
   grid-row: 1;
   justify-self: center;
-  width: calc(var(--k) * 6.4cqw);
-  height: calc(var(--k) * 6.4cqw);
+  width: calc(var(--kd) * 5.6cqw);
+  height: calc(var(--kd) * 5.6cqw);
   fill: none;
   stroke: var(--gold-600);
   stroke-width: 1.5;
@@ -872,7 +877,7 @@ body.has-turned .swipe-hint {
   grid-row: 1;
   display: flex;
   flex-direction: column;
-  font-size: calc(var(--kb) * 4.5cqw);
+  font-size: calc(var(--kd) * 4cqw);
   line-height: 1.3;
   color: var(--ink);
 }
@@ -892,6 +897,38 @@ body.has-turned .swipe-hint {
   display: block;
 }
 
+/* the pin sits beside the venue's name (on one line, or two for a long name: the name itself never breaks);
+   the address follows beneath it */
+.details .det-li--venue {
+  grid-template-rows: auto auto;
+  row-gap: calc(var(--kd) * 0.5cqw);
+}
+
+.details .det-li--venue::before {
+  grid-row: 1 / span 2;
+}
+
+.det-venue {
+  display: block;
+  font-size: calc(var(--kd) * 4.2cqw);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--mauve-700);
+}
+
+.det-venue .nb {
+  white-space: nowrap;
+}
+
+.det-li--venue .det-addr {
+  grid-row: 2;
+  font-size: calc(var(--kd) * 3.8cqw);
+}
+
+.det-addr > span {
+  text-wrap: balance;
+}
+
 .det--date > * {
   white-space: nowrap;
 }
@@ -901,8 +938,9 @@ body.has-turned .swipe-hint {
   transform-origin: 12px 12px;
 }
 
+/* the minute hand sweeps once round the dial */
 .page.is-current .i-min {
-  animation: clock 8s linear infinite;
+  animation: clock 3.2s cubic-bezier(0.45, 0, 0.25, 1) 1.6s;
 }
 
 .page.is-current .details .i-pin {

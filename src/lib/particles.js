@@ -173,7 +173,8 @@ export class Particles {
   }
 
   resize() {
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // soft sprites need no more than 1.5x: a full-screen canvas redrawn every frame costs a lot more at 2-3x
+    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.w = window.innerWidth;
     this.h = window.innerHeight;
     this.canvas.width = Math.round(this.w * this.dpr);
