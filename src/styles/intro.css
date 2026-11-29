@@ -103,15 +103,17 @@
   gap: 8px;
 }
 
+/* the names in semibold capitals and antique gold, clear on the light paper */
 .loader-names {
-  font-family: var(--caps);
+  font-family: var(--serif);
   font-size: clamp(15px, 4.8vw, 21px);
-  letter-spacing: 0.24em;
-  padding-left: 0.24em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
-  background: var(--foil-gold);
+  background: var(--foil-gold-deep);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -124,9 +126,10 @@
 
 .loader-names i {
   margin: 0 0.1em 0 -0.08em;
-  font-family: var(--script);
+  font-family: var(--names);
   font-style: normal;
-  font-size: 1.9em;
+  font-weight: 400;
+  font-size: 1.6em;
   letter-spacing: 0;
   line-height: 0;
   text-transform: none;
@@ -135,12 +138,12 @@
 @keyframes names-in {
   from {
     opacity: 0;
-    letter-spacing: 0.55em;
+    letter-spacing: 0.5em;
     filter: blur(5px);
   }
   to {
     opacity: 1;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.2em;
     filter: blur(0);
   }
 }

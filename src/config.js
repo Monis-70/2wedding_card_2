@@ -17,7 +17,7 @@ export const config = {
   },
 
   nikah: {
-    eyebrow: 'In Sha Allah',
+    eyebrow: 'Insha Allah',
     title: 'Nikah',
     subtitle: '',
     start: '2026-12-24T14:00:00+05:30',
@@ -63,8 +63,8 @@ export const config = {
     tapHint: 'Tap to open',
     revealTitle: 'Scratch to Reveal',
     scratchLabel: 'Scratch here',
-    revealedTitle: 'In Sha Allah',
-    blessing: 'In Sha Allah',
+    revealedTitle: 'Insha Allah',
+    blessing: 'Insha Allah',
     countdownTitle: 'Counting down to the big day',
     countdownDone: 'Today is the day \u2014 Alhamdulillah',
     swipeHint: 'Swipe up to open the invitation',

@@ -92,7 +92,7 @@ function invitationHtml() {
 // Production build: preload the fonts the intro and the first page need, and the photo the pages are set in (their
 // hashed names are only known here). The photo downloads while the intro plays.
 function preloadAssets() {
-  const families = ['mea-culpa', 'marcellus', 'eb-garamond', 'eb-garamond-italic'];
+  const families = ['great-vibes', 'mea-culpa', 'marcellus', 'eb-garamond', 'eb-garamond-italic'];
   return {
     name: 'preload-assets',
     transformIndexHtml: {

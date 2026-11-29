@@ -1,6 +1,6 @@
 // Invitation pages (vertical swipe deck), each set in the same room: a champagne wall with a gold arch, cream
-// blossoms and a chandelier (scene.js), with warm light playing over it. Cocoa and gold lettering, mauve accents, all
-// real HTML text, fitted inside the arch and clear of the blossoms on every screen size.
+// blossoms and a chandelier (scene.js), with warm light playing over it. Cocoa and gold lettering, the couple's names
+// in maroon, mauve accents, all real HTML text, fitted inside the arch and clear of the blossoms on every screen size.
 import { config } from '../config.js';
 import { divider, icon, lantern, starDivider } from '../lib/art.js';
 import { logoSvg } from '../lib/logo.js';
@@ -32,9 +32,9 @@ function namesPage() {
       ${orn('orn--sm')}
       <p class="hosts" data-r>${esc(INV.hosts)}</p>
       <p class="hosts-line" data-r>${esc(INV.hostsLine)}</p>
-      <h1 class="name" data-w><span class="foil-gold shimmer">${bride}</span></h1>
+      <h1 class="name" data-w><span class="foil-maroon shimmer">${bride}</span></h1>
       <p class="joiner" data-r><span>${esc(INV.joiner)}</span></p>
-      <p class="name" data-w><span class="foil-gold shimmer">${groom}</span></p>
+      <p class="name" data-w><span class="foil-maroon shimmer">${groom}</span></p>
       <p class="groom-parents" data-r>${esc(INV.groomParents)}</p>
     </div>
     <p class="swipe-hint" data-r aria-hidden="true">
@@ -80,7 +80,7 @@ function eventPage(event, kind, blessed = false) {
   const p = dateParts(event.start);
   const url = mapsUrl(event);
   const reception = kind === 'reception';
-  // the main event of the invitation carries "In Sha Allah" above its title, written like the Nikah's
+  // the main event of the invitation carries "Insha Allah" above its title, written like the Nikah's
   const eyebrow = event.eyebrow || (blessed ? T.blessing : '');
   return `
   <div class="sheet sheet--event sheet--${kind}" data-kmax="1.1">
@@ -328,7 +328,7 @@ export function revealPage(page, { reduced, delay = 0 } = {}) {
 export function setupPages(root, { variant, particles, reduced, onReplay }) {
   const hooks = {};
 
-  // Date: scratch (or tap) the gold foil; the title turns into "In Sha Allah", petals and golden magic burst
+  // Date: scratch (or tap) the gold foil; the title turns into "Insha Allah", petals and golden magic burst
   const date = $('[data-page="date"]', root);
   if (date) {
     const event = variant === 'reception' ? config.reception : config.nikah;
