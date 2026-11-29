@@ -37,8 +37,11 @@
   /* foils for lettering on the light wall: deep enough to read, with a band of light running through them */
   --foil-gold: linear-gradient(100deg, #8a6326 0%, #b68c43 18%, #e2c47f 32%, #a67d36 48%, #7d5a23 64%, #c39a50 82%, #8f6829 100%);
   --foil-mauve: linear-gradient(100deg, #6a3d4e 0%, #93606f 22%, #c093a0 36%, #8a5869 54%, #5f3546 72%, #a27080 88%, #6e4253 100%);
-  /* the couple's names stand out more: an antique gold on the ivory silk and the intro, a maroon on the wall */
+  /* deeper foils for the lettering that must stand out: an antique gold (the names on the silk and the intro), darker
+     still with a softer band of light for fine script (the date page's "Insha Allah", the family's name on the last
+     page), and a maroon (the names on the wall) */
   --foil-gold-deep: linear-gradient(100deg, #5c3f0e 0%, #87611f 20%, #c09447 34%, #7e5a1b 50%, #5a3d0d 66%, #9c7430 84%, #634512 100%);
+  --foil-gold-dark: linear-gradient(100deg, #4f360b 0%, #765417 22%, #a37a32 36%, #6c4d15 52%, #4c340a 68%, #86632a 86%, #56390d 100%);
   --foil-maroon: linear-gradient(100deg, #4f0e1d 0%, #74192f 20%, #a8445a 34%, #6e1a2e 50%, #4a0d1b 66%, #8a2a40 84%, #5c1225 100%);
   --serif: 'EB Garamond', Garamond, Georgia, 'Times New Roman', serif;
   --caps: 'Marcellus', 'EB Garamond', Georgia, serif;

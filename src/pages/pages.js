@@ -53,7 +53,7 @@ function datePage(event) {
     <div class="content">
       <p class="script-title script-title--md date-title" data-w>
         <span class="t-before"><span class="foil-mauve">${esc(T.revealTitle)}</span></span>
-        <span class="t-after" aria-hidden="true"><span class="foil-gold">${esc(T.revealedTitle)}</span></span>
+        <span class="t-after" aria-hidden="true"><span class="foil-gold-dark">${esc(T.revealedTitle)}</span></span>
       </p>
       ${starOrn()}
       <div class="date-card" data-r data-noswipe tabindex="0" role="button" aria-label="${esc(T.revealTitle)}">
@@ -114,7 +114,7 @@ function closingPage() {
       <p class="script-title script-title--md" data-w><span class="foil-mauve">${esc(CL.kicker)}</span></p>
       <p class="closing-text" data-r>${esc(CL.text)}</p>
       ${starOrn()}
-      <p class="closing-family" data-w><span class="foil-gold">${esc(CL.family)}</span></p>
+      <p class="closing-family" data-w><span class="foil-gold-dark">${esc(CL.family)}</span></p>
       <p class="gift-note" data-r>${icon.gift}<span>${esc(CL.note)}</span></p>
       <button class="replay" type="button" data-r>${icon.replay}<span>Watch again</span></button>
     </div>

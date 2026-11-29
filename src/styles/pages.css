@@ -197,6 +197,7 @@
 }
 
 .foil-gold,
+.foil-gold-dark,
 .foil-mauve,
 .foil-maroon {
   display: inline-block;
@@ -211,6 +212,12 @@
 
 .foil-gold {
   background-image: var(--foil-gold);
+}
+
+/* fine script in a dark antique gold; a hairline of shade crisps its thinnest strokes */
+.foil-gold-dark {
+  background-image: var(--foil-gold-dark);
+  filter: drop-shadow(0 0 0.35px rgba(55, 36, 8, 0.75));
 }
 
 .foil-mauve {
@@ -229,7 +236,7 @@
   filter: drop-shadow(0 1px 0 rgba(255, 252, 245, 0.75)) drop-shadow(0 0.5cqw 0.7cqw rgba(90, 62, 30, 0.22));
 }
 
-.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-mauve) {
+.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-gold-dark, .foil-mauve) {
   animation: foil-drift 7s ease-in-out 2 alternate;
 }
 
