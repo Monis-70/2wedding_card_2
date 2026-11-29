@@ -252,6 +252,11 @@
   stroke-linejoin: round;
 }
 
+/* the maroon monogram (last page) is traced in a maroon pen */
+.logo--anim.logo--maroon .lg-outline path {
+  stroke: #8a2a40;
+}
+
 .logo--anim .lg-glint rect {
   transform-box: fill-box;
   transform: translateX(-100%);

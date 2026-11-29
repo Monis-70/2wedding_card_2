@@ -35,7 +35,7 @@ function namesPage() {
       <h1 class="name" data-w><span class="foil-maroon shimmer">${bride}</span></h1>
       <p class="joiner" data-r><span>${esc(INV.joiner)}</span></p>
       <p class="name" data-w><span class="foil-maroon shimmer">${groom}</span></p>
-      <p class="groom-parents" data-r>${esc(INV.groomParents)}</p>
+      <p class="groom-parents" data-r>(${INV.groomParentsLead ? `${esc(INV.groomParentsLead)} ` : ''}<span class="parents">${esc(INV.groomParents)}</span>)</p>
     </div>
     <p class="swipe-hint" data-r aria-hidden="true">
       <span class="swipe-chev">${icon.chevron}${icon.chevron}</span>
@@ -110,11 +110,11 @@ function closingPage() {
     <div class="closing-rays" aria-hidden="true"></div>
     <div class="bokeh" aria-hidden="true"></div>
     <div class="content">
-      <div class="closing-logo" data-r>${logoSvg({ id: 'cl', animated: true })}</div>
+      <div class="closing-logo" data-r>${logoSvg({ id: 'cl', animated: true, tone: 'maroon' })}</div>
       <p class="script-title script-title--md" data-w><span class="foil-mauve">${esc(CL.kicker)}</span></p>
       <p class="closing-text" data-r>${esc(CL.text)}</p>
       ${starOrn()}
-      <p class="closing-family" data-w><span class="foil-gold-dark">${esc(CL.family)}</span></p>
+      <p class="closing-family" data-w><span class="foil-maroon">${esc(CL.family)}</span></p>
       <p class="gift-note" data-r>${icon.gift}<span>${esc(CL.note)}</span></p>
       <button class="replay" type="button" data-r>${icon.replay}<span>Watch again</span></button>
     </div>

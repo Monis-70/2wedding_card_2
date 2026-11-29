@@ -72,8 +72,8 @@ export async function logoToClasp({ reduced, envelope }) {
   );
   await Promise.all([envelope.slideIn(dur), finished(flight)]);
   envelope.land();
-  // the brooch is the same monogram in brighter gold (it sits on satin): the flown logo settles with it and melts into
-  // it
+  // the brooch is the same monogram in maroon enamel rimmed with gold (it sits on satin): the flown gold logo settles
+  // with it and melts into it
   play(logo, [{ transform: 'scale(1.07)' }, { transform: 'scale(.98)', offset: 0.5 }, { transform: 'none' }], { duration: 520, easing: 'ease-out', composite: 'add', fill: 'none' });
   await finished(play(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' }));
   loader.remove();

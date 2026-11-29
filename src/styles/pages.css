@@ -236,7 +236,7 @@
   filter: drop-shadow(0 1px 0 rgba(255, 252, 245, 0.75)) drop-shadow(0 0.5cqw 0.7cqw rgba(90, 62, 30, 0.22));
 }
 
-.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-gold-dark, .foil-mauve) {
+.page.is-current :is(.script-title, .closing-family) :is(.foil-gold, .foil-gold-dark, .foil-mauve, .foil-maroon) {
   animation: foil-drift 7s ease-in-out 2 alternate;
 }
 
@@ -327,12 +327,21 @@
   color: var(--ink-soft);
 }
 
+/* the parents' names are highlighted: bold, in the deep maroon of the couple's names, with a hairline of light below */
 .hosts {
   max-width: 74cqw;
-  font-size: calc(var(--kb) * 4.9cqw);
-  font-weight: 600;
-  line-height: 1.22;
-  color: var(--cocoa-900);
+  font-size: calc(var(--kb) * 5.2cqw);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--maroon-800);
+  text-shadow: 0 1px 0 rgba(255, 251, 244, 0.6);
+}
+
+.groom-parents .parents {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--maroon-800);
+  text-shadow: 0 1px 0 rgba(255, 251, 244, 0.6);
 }
 
 .hosts-line,
@@ -1132,11 +1141,12 @@ body.has-turned .swipe-hint {
   color: var(--ink-soft);
 }
 
+/* the family's name in the couple's bold script and maroon */
 .closing-family {
   max-width: 78cqw;
-  font-family: var(--script);
-  font-size: calc(var(--k) * 13cqw);
-  line-height: 1.12;
+  font-family: var(--names);
+  font-size: calc(var(--k) * 11.5cqw);
+  line-height: 1.16;
   text-wrap: balance;
 }
 

@@ -16,8 +16,8 @@ function rng(seed) {
 export function envelopeLayout(W, H) {
   const cx = W / 2;
   const cy = H * 0.565;
-  // the bow's unit (its loops span about 80 of them) and the brooch: the gold monogram, 32 units wide, centred on the
-  // knot
+  // the bow's unit (its loops span about 80 of them) and the brooch: the maroon monogram, 32 units wide, centred on
+  // the knot
   const u = Math.min(W, H * 0.56) / 100;
   const cw = 32 * u;
   const ch = (cw * LOGO_BOX.h) / LOGO_BOX.w;
@@ -230,6 +230,6 @@ export function envelopeMarkup(W, H, words) {
     layout: L,
     doors: `<div class="door door--l" style="left:0;width:${f(L.cx + 1)}px">${doorSVG(L, 'l')}${ribbonSVG(L, 'l')}${bowSVG(L, 'l')}${word(words[0], 'l')}<div class="door-shade"></div></div>
       <div class="door door--r" style="left:${f(L.cx - 1)}px;width:${f(W - L.cx + 1)}px">${doorSVG(L, 'r')}${ribbonSVG(L, 'r')}${bowSVG(L, 'r')}${word(words[1], 'r')}<div class="door-shade"></div></div>`,
-    clasp: `${knotSVG(L)}<div class="env-clasp" style="left:${f(c.x)}px;top:${f(c.y)}px;width:${f(c.w)}px;height:${f(c.h)}px">${logoSvg({ id: 'clasp', cls: 'clasp-logo', brooch: true })}</div>`,
+    clasp: `${knotSVG(L)}<div class="env-clasp" style="left:${f(c.x)}px;top:${f(c.y)}px;width:${f(c.w)}px;height:${f(c.h)}px">${logoSvg({ id: 'clasp', cls: 'clasp-logo', tone: 'maroon', halo: true })}</div>`,
   };
 }
