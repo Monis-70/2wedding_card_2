@@ -283,6 +283,13 @@ export function fitText(root) {
     }
     content.style.setProperty('--k', lo.toFixed(3));
     content.style.translate = dy ? `0 ${dy}px` : '';
+    // the last page's rays of light spread from behind its logo, wherever the fit has put it
+    const rays = $('.closing-rays', sheet);
+    const logo = rays && $('.closing-logo', sheet);
+    if (logo) {
+      const r = logo.getBoundingClientRect();
+      rays.style.top = `${(((r.top + r.height / 2 - S.top) / S.height) * 100).toFixed(2)}%`;
+    }
   });
 }
 

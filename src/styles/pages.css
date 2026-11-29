@@ -1075,10 +1075,11 @@ body.has-turned .swipe-hint {
 }
 
 /* ---------- Last page ---------- */
+/* rays of light from behind the logo (fitText() puts their centre on it) */
 .closing-rays {
   position: absolute;
   left: 50%;
-  top: 36%;
+  top: 27%;
   width: 170cqw;
   aspect-ratio: 1;
   margin: -85cqw 0 0 -85cqw;
@@ -1101,7 +1102,7 @@ body.has-turned .swipe-hint {
 }
 
 .closing-logo {
-  width: calc(var(--k) * 36cqw);
+  width: calc(var(--k) * 48cqw);
   filter: drop-shadow(0 0 3cqw rgba(255, 246, 222, 0.85)) drop-shadow(0 1cqw 1.4cqw rgba(70, 45, 25, 0.25));
 }
 

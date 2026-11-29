@@ -166,7 +166,7 @@ export function createEnvelope(root, { reduced, particles, hint, words }) {
 
       // 2. the brooch dissolves into gold light and the knot comes undone
       play(clasp, [
-        { opacity: 1, transform: 'scale(1.06)', filter: 'drop-shadow(0 6px 8px rgba(70,45,25,.38)) brightness(1)' },
+        { opacity: 1, transform: 'scale(1.06)', filter: 'drop-shadow(0 3px 4px rgba(60,35,15,.4)) brightness(1)' },
         { opacity: 1, transform: 'scale(1.16)', filter: 'drop-shadow(0 0 14px rgba(255,236,170,.9)) brightness(1.5)', offset: 0.4 },
         { opacity: 0, transform: 'scale(1.34)', filter: 'drop-shadow(0 0 24px rgba(255,236,170,0)) brightness(2)' },
       ], { duration: 680, easing: 'cubic-bezier(.4,0,.6,1)' });

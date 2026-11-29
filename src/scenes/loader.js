@@ -49,6 +49,7 @@ export async function logoToClasp({ reduced, envelope }) {
   play($('.loader-line', loader), [{ opacity: 1 }, { opacity: 0 }], fadeOut);
   play($('.loader-text', loader), [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(14px)' }], fadeOut);
   play($('.rosette-wrap', loader), [{ opacity: 0.2, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.25)' }], { ...fadeOut, duration: 1100 });
+  play($('.loader-glow', loader), [{ opacity: 1 }, { opacity: 0 }], fadeOut);
   await wait(260);
 
   // the backdrop behind is the same champagne silk, so the loader's paper can go; the doors slide in over it
@@ -70,5 +71,9 @@ export async function logoToClasp({ reduced, envelope }) {
   );
   await Promise.all([envelope.slideIn(dur), finished(flight)]);
   envelope.land();
+  // the brooch is the same monogram in brighter gold (it sits on satin): the flown logo settles with it and melts into
+  // it
+  play(logo, [{ transform: 'scale(1.07)' }, { transform: 'scale(.98)', offset: 0.5 }, { transform: 'none' }], { duration: 520, easing: 'ease-out', composite: 'add', fill: 'none' });
+  await finished(play(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-in-out', fill: 'forwards' }));
   loader.remove();
 }

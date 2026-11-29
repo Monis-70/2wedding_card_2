@@ -62,6 +62,7 @@ const loader = (variant) => `<div id="loader" role="status" aria-label="Loading 
     <div class="loader-bg"></div>
     <div class="loader-inner">
       <div class="rosette-wrap" aria-hidden="true">${rosetteSvg()}</div>
+      <div class="loader-glow" aria-hidden="true"></div>
       ${logoSvg({ id: 'll', cls: 'loader-logo', animated: true })}
       <div class="loader-text" aria-hidden="true">
         <p class="loader-names">${esc(config.bride.name)} <i>&amp;</i> ${esc(config.groom.name)}</p>

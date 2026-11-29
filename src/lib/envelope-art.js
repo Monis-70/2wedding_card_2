@@ -3,7 +3,7 @@
 // pearls along the seam, and a mauve satin ribbon tied in a bow across both doors, the logo pinned on the knot like a
 // brooch. Each door carries its own half of the ribbon and of the bow (a loop and a tail), so they can slip off both
 // sides when the brooch lets go.
-import { LOGO_ANCHOR, logoSvg } from './logo.js';
+import { LOGO_BOX, logoSvg } from './logo.js';
 import { esc } from './dom.js';
 
 const f = (n) => Math.round(n * 10) / 10;
@@ -16,10 +16,11 @@ function rng(seed) {
 export function envelopeLayout(W, H) {
   const cx = W / 2;
   const cy = H * 0.565;
-  // the bow's unit (its loops span about 80 of them) and the brooch: the logo, its plaque 24 units wide, centred on
-  // the knot
+  // the bow's unit (its loops span about 80 of them) and the brooch: the gold monogram, 32 units wide, centred on the
+  // knot
   const u = Math.min(W, H * 0.56) / 100;
-  const k = (24 * u) / 160;
+  const cw = 32 * u;
+  const ch = (cw * LOGO_BOX.h) / LOGO_BOX.w;
   return {
     W,
     H,
@@ -27,7 +28,7 @@ export function envelopeLayout(W, H) {
     cy,
     u,
     Rs: 15 * u,
-    clasp: { x: cx - LOGO_ANCHOR.x * 200 * k, y: cy - LOGO_ANCHOR.y * 292 * k, w: 200 * k, h: 292 * k },
+    clasp: { x: cx - cw / 2, y: cy - ch / 2, w: cw, h: ch },
     t: W * 0.085,
     nameY: Math.max(H * 0.215, W * 0.4),
     hintY: cy + 39 * u,
@@ -229,6 +230,6 @@ export function envelopeMarkup(W, H, words) {
     layout: L,
     doors: `<div class="door door--l" style="left:0;width:${f(L.cx + 1)}px">${doorSVG(L, 'l')}${ribbonSVG(L, 'l')}${bowSVG(L, 'l')}${word(words[0], 'l')}<div class="door-shade"></div></div>
       <div class="door door--r" style="left:${f(L.cx - 1)}px;width:${f(W - L.cx + 1)}px">${doorSVG(L, 'r')}${ribbonSVG(L, 'r')}${bowSVG(L, 'r')}${word(words[1], 'r')}<div class="door-shade"></div></div>`,
-    clasp: `${knotSVG(L)}<div class="env-clasp" style="left:${f(c.x)}px;top:${f(c.y)}px;width:${f(c.w)}px;height:${f(c.h)}px">${logoSvg({ id: 'clasp', cls: 'clasp-logo' })}</div>`,
+    clasp: `${knotSVG(L)}<div class="env-clasp" style="left:${f(c.x)}px;top:${f(c.y)}px;width:${f(c.w)}px;height:${f(c.h)}px">${logoSvg({ id: 'clasp', cls: 'clasp-logo', brooch: true })}</div>`,
   };
 }
