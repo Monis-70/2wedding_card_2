@@ -66,7 +66,7 @@ const loader = (variant) => `<div id="loader" role="status" aria-label="Loading 
       ${logoSvg({ id: 'll', cls: 'loader-logo', animated: true })}
       <div class="loader-text" aria-hidden="true">
         <p class="loader-names">${esc(config.bride.name)} <i>&amp;</i> ${esc(config.groom.name)}</p>
-        <p class="loader-date">${esc(when(mainEvent(variant).start).dots)}</p>
+        <p class="loader-date">${esc(when(config.introDate || mainEvent(variant).start).dots)}</p>
       </div>
       <div class="loader-line"><span></span></div>
     </div>

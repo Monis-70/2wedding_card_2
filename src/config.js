@@ -5,6 +5,8 @@ export const config = {
   bride: { name: 'Muznah' },
   groom: { name: 'Fouzan' },
   timeZone: 'Asia/Kolkata',
+  // the date under the couple's names on the opening screen, on both links (empty = each link's main event)
+  introDate: '2026-12-25T00:00:00+05:30',
 
   // page 1 (inside the arch)
   invitation: {
