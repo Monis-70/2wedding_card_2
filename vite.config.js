@@ -26,7 +26,7 @@ const mainEvent = (variant) => (variant === 'reception' ? config.reception : con
 function meta(variant) {
   const couple = `${config.bride.name} & ${config.groom.name}`;
   const main = mainEvent(variant);
-  const w = when(main.start);
+  const w = when(config.introDate || main.start);
   const title = `${couple} · ${main.title} · ${w.short}`;
   const where = placeholder(main.venue) ? '' : `, ${main.venue}`;
   const what = variant === 'reception' ? 'wedding reception' : 'Nikah';
