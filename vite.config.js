@@ -27,9 +27,11 @@ function meta(variant) {
   const couple = `${config.bride.name} & ${config.groom.name}`;
   const main = mainEvent(variant);
   const w = when(config.introDate || main.start);
-  const title = `${couple} · ${main.title} · ${w.short}`;
-  const where = placeholder(main.venue) ? '' : `, ${main.venue}`;
-  const what = variant === 'reception' ? 'wedding reception' : 'Nikah';
+  // the main link's preview announces the wedding on that date, at the venue of that day's event
+  const day = [config.nikah, config.reception].find((e) => when(e.start).short === w.short) || main;
+  const title = `${couple} · ${variant === 'reception' ? main.title : 'Wedding'} · ${w.short}`;
+  const where = placeholder(day.venue) ? '' : `, ${day.venue}`;
+  const what = variant === 'reception' ? 'wedding reception' : 'wedding';
   const description = `You're invited to the ${what} of ${couple} — ${w.long}${where}`;
   const url = config.siteUrl ? config.siteUrl.replace(/\/$/, '') + (variant === 'reception' ? '/reception' : '') : '';
   const tags = [
