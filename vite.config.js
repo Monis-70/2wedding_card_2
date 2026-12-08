@@ -27,9 +27,9 @@ function meta(variant) {
   const couple = `${config.bride.name} & ${config.groom.name}`;
   const main = mainEvent(variant);
   const w = when(config.introDate || main.start);
-  // the main link's preview announces the wedding on that date, at the venue of that day's event
+  // the preview is titled after the event on that date, with its venue
   const day = [config.nikah, config.reception].find((e) => when(e.start).short === w.short) || main;
-  const title = `${couple} · ${variant === 'reception' ? main.title : 'Wedding'} · ${w.short}`;
+  const title = `${couple} · ${day.title} · ${w.short}`;
   const where = placeholder(day.venue) ? '' : `, ${day.venue}`;
   const what = variant === 'reception' ? 'wedding reception' : 'wedding';
   const description = `You're invited to the ${what} of ${couple} — ${w.long}${where}`;
